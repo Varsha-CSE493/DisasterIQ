@@ -1,19 +1,42 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  
   "outputDirectory": "dist",
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
       "memory": 1024,
       "includeFiles": "backend/app/**",
-      "excludeFiles": "{frontend/**,**/node_modules/**,**/.venv/**,**/__pycache__/**,backend/tests/**,backend/data/**,backend/models/**,docs/**,deploy/**,**/*.log,**/.cloud-attachments/**,**/.freebuff/**,**/.git/**}"
+      "excludeFiles": [
+        "frontend/**",
+        "**/node_modules/**",
+        "**/.venv/**",
+        "**/__pycache__/**",
+        "backend/tests/**",
+        "backend/data/**",
+        "backend/models/**",
+        "docs/**",
+        "deploy/**",
+        "**/*.log",
+        "**/.cloud-attachments/**",
+        "**/.freebuff/**",
+        "**/.git/**"
+      ]
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/static/(.*)", "destination": "/api/index" },
-    { "source": "/((?!api/|static/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!api/|static/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
