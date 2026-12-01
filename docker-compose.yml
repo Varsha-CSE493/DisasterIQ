@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: production
+      # Override in a real deployment; never ship the development default.
+      SECRET_KEY: ${SECRET_KEY:-change-me-to-a-long-random-string}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      DATABASE_URL: sqlite:////data/disasteriq.db
+      STORAGE_DIR: /data/storage
+    volumes:
+      - disasteriq-data:/data
+    expose:
+      - '8000'
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  disasteriq-data:

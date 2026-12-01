@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-teal-500 ring-offset-2 ring-offset-ivory;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-[-0.01em];
+  }
+  ::selection {
+    @apply bg-teal-100 text-ink-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-400;
+  }
+  .muted {
+    @apply text-sm text-ink-500;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn border-teal-600 bg-teal-600 text-white hover:bg-teal-500 hover:border-teal-500;
+  }
+  .btn-ghost {
+    @apply btn border-line bg-white text-ink-700 hover:border-line-strong hover:bg-canvas;
+  }
+  .btn-danger {
+    @apply btn border-danger-600 bg-danger-600 text-white hover:bg-danger-500;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink-900
+      placeholder:text-ink-300 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20;
+  }
+  .table-wrap {
+    @apply overflow-x-auto rounded-xl border border-line;
+  }
+  .tbl {
+    @apply w-full min-w-full border-collapse text-sm;
+  }
+  .tbl thead th {
+    @apply whitespace-nowrap border-b border-line bg-canvas px-3 py-2.5 text-left text-[11px]
+      font-semibold uppercase tracking-[0.07em] text-ink-400;
+  }
+  .tbl tbody td {
+    @apply border-b border-line/70 px-3 py-2.5 align-top text-ink-700;
+  }
+  .tbl tbody tr:hover {
+    @apply bg-canvas/70;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cfc9bd transparent;
+  }
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #EDE9E1;
+}
+/* Muted basemap so the overlay layers stay dominant over colourful OSM tiles. */
+.leaflet-tile-pane {
+  filter: saturate(0.7) contrast(0.95) brightness(1.04);
+}
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+.leaflet-bar a {
+  color: #0f1b2a !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

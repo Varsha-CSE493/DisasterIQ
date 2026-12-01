@@ -1,0 +1,25 @@
+# Python
+.venv/
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+backend/models/*.pt
+*.pt
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Secrets and local config
+.env
+backend/.env
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

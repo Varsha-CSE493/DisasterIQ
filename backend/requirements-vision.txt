@@ -1,0 +1,13 @@
+# Optional learned-vision stack.
+#
+# Needed only for real object detection (YOLO). The platform runs without it and
+# reports "model unavailable" rather than fabricating detections, so this is a
+# separate install step.
+#
+#   backend/.venv/Scripts/python.exe -m pip install -r backend/requirements-vision.txt
+#
+# First inference downloads yolov8n.pt (~6 MB) unless a local copy is placed in
+# backend/models/yolov8n.pt.
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.3
